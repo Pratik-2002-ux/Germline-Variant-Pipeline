@@ -48,6 +48,8 @@ logs/*
 .DS_Store
 *.tmp
 *.temp
+__pycache__/
+*.py[cod]
 
 # Genomic interval files
 *.bed

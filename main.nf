@@ -13,14 +13,37 @@ include { MARKDUPLICATES }              from './modules/local/markduplicates'
 include { COLLECT_ALIGNMENT_METRICS }   from './modules/local/collect_alignment_metrics'
 include { COLLECT_INSERT_SIZE_METRICS } from './modules/local/collect_insert_size_metrics'
 include { SAMTOOLS_FLAGSTAT_DEDUP }     from './modules/local/samtools_flagstat_dedup'
+include { HAPLOTYPECALLER }             from './modules/local/haplotypecaller'
+include { GENOTYPE_GVCFS }              from './modules/local/genotype_gvcfs'
+include { BCFTOOLS_NORM }               from './modules/local/bcftools_norm'
+include { SELECT_SNPS }                 from './modules/local/select_snps'
+include { SELECT_INDELS }               from './modules/local/select_indels'
+include { FILTER_SNPS }                 from './modules/local/filter_snps'
+include { FILTER_INDELS }               from './modules/local/filter_indels'
+include { MERGE_FILTERED_VARIANTS }     from './modules/local/merge_filtered_variants'
+include { EXTRACT_PASS_VARIANTS }       from './modules/local/extract_pass_variants'
+include { BCFTOOLS_STATS }              from './modules/local/bcftools_stats'
+include { GATK_VARIANT_EVAL }           from './modules/local/gatk_variant_eval'
+include { VARIANT_SUMMARY }             from './modules/local/variant_summary'
 
 workflow {
+    def run_variant_calling = params.run_variant_calling.toString().toBoolean()
+    def run_variant_filtering = params.run_variant_filtering.toString().toBoolean()
+    def run_variant_stats = params.run_variant_stats.toString().toBoolean()
 
     /*
      * Reference FASTA channel for GATK/Picard processes
      */
     reference_fasta_ch = Channel.value(
         file(params.reference, checkIfExists: true)
+    )
+
+    reference_fai_ch = Channel.value(
+        file(params.reference_fai ?: "${params.reference}.fai", checkIfExists: true)
+    )
+
+    reference_dict_ch = Channel.value(
+        file(params.reference_dict, checkIfExists: true)
     )
 
 
@@ -136,9 +159,74 @@ workflow {
     )
 
     /*
+     * Germline discovery asks which local haplotypes explain the reads, then
+     * assigns diploid genotypes and normalizes calls against the reference.
+     */
+    if (run_variant_calling) {
+        HAPLOTYPECALLER(
+            MARKDUPLICATES.out.bam,
+            reference_fasta_ch,
+            reference_fai_ch,
+            reference_dict_ch
+        )
+
+        GENOTYPE_GVCFS(
+            HAPLOTYPECALLER.out.gvcf,
+            reference_fasta_ch,
+            reference_fai_ch,
+            reference_dict_ch
+        )
+
+        BCFTOOLS_NORM(
+            GENOTYPE_GVCFS.out.vcf,
+            reference_fasta_ch,
+            reference_fai_ch
+        )
+
+        if (run_variant_filtering) {
+            SELECT_SNPS(BCFTOOLS_NORM.out.vcf)
+            SELECT_INDELS(BCFTOOLS_NORM.out.vcf)
+
+            FILTER_SNPS(
+                SELECT_SNPS.out.vcf,
+                reference_fasta_ch,
+                reference_fai_ch,
+                reference_dict_ch
+            )
+            FILTER_INDELS(
+                SELECT_INDELS.out.vcf,
+                reference_fasta_ch,
+                reference_fai_ch,
+                reference_dict_ch
+            )
+
+            filtered_types_ch = FILTER_SNPS.out.vcf.join(FILTER_INDELS.out.vcf)
+            MERGE_FILTERED_VARIANTS(filtered_types_ch, reference_fai_ch)
+            EXTRACT_PASS_VARIANTS(MERGE_FILTERED_VARIANTS.out.vcf)
+
+            if (run_variant_stats) {
+                BCFTOOLS_STATS(EXTRACT_PASS_VARIANTS.out.vcf)
+                GATK_VARIANT_EVAL(
+                    EXTRACT_PASS_VARIANTS.out.vcf,
+                    reference_fasta_ch,
+                    reference_fai_ch,
+                    reference_dict_ch
+                )
+
+                summary_input_ch = GENOTYPE_GVCFS.out.vcf
+                    .join(BCFTOOLS_NORM.out.vcf)
+                    .join(MERGE_FILTERED_VARIANTS.out.vcf)
+                    .join(EXTRACT_PASS_VARIANTS.out.vcf)
+                    .join(BCFTOOLS_STATS.out.stats)
+                VARIANT_SUMMARY(summary_input_ch)
+            }
+        }
+    }
+
+    /*
      * Collect QC outputs for MultiQC
      */
-    multiqc_input_ch = FASTQC_RAW.out.zip
+    multiqc_files_ch = FASTQC_RAW.out.zip
         .mix(FASTP.out.json)
         .mix(FASTP.out.log)
         .mix(FASTQC_TRIMMED.out.zip)
@@ -170,7 +258,11 @@ workflow {
                     flagstat
             }
         )
-        .collect()
+    if (run_variant_calling && run_variant_filtering && run_variant_stats) {
+        multiqc_files_ch = multiqc_files_ch
+            .mix(BCFTOOLS_STATS.out.stats.map { meta, stats -> stats })
+            .mix(GATK_VARIANT_EVAL.out.report.map { meta, report -> report })
+    }
 
-    MULTIQC(multiqc_input_ch)
+    MULTIQC(multiqc_files_ch.collect())
 }

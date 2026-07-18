@@ -22,6 +22,7 @@ include { FILTER_SNPS }                 from './modules/local/filter_snps'
 include { FILTER_INDELS }               from './modules/local/filter_indels'
 include { MERGE_FILTERED_VARIANTS }     from './modules/local/merge_filtered_variants'
 include { EXTRACT_PASS_VARIANTS }       from './modules/local/extract_pass_variants'
+include { SNPEFF_ANNOTATE } from './modules/local/snpeff_annotate'
 include { BCFTOOLS_STATS }              from './modules/local/bcftools_stats'
 include { GATK_VARIANT_EVAL }           from './modules/local/gatk_variant_eval'
 include { VARIANT_SUMMARY }             from './modules/local/variant_summary'
@@ -30,6 +31,7 @@ workflow {
     def run_variant_calling = params.run_variant_calling.toString().toBoolean()
     def run_variant_filtering = params.run_variant_filtering.toString().toBoolean()
     def run_variant_stats = params.run_variant_stats.toString().toBoolean()
+    def run_annotation = params.run_annotation.toString().toBoolean()
 
     /*
      * Reference FASTA channel for GATK/Picard processes
@@ -203,6 +205,10 @@ workflow {
             filtered_types_ch = FILTER_SNPS.out.vcf.join(FILTER_INDELS.out.vcf)
             MERGE_FILTERED_VARIANTS(filtered_types_ch, reference_fai_ch)
             EXTRACT_PASS_VARIANTS(MERGE_FILTERED_VARIANTS.out.vcf)
+
+            if (run_annotation) {
+                SNPEFF_ANNOTATE(EXTRACT_PASS_VARIANTS.out.vcf)
+            }
 
             if (run_variant_stats) {
                 BCFTOOLS_STATS(EXTRACT_PASS_VARIANTS.out.vcf)

@@ -1,0 +1,12 @@
+Field	Value
+Sample	HG001_NA12878
+GIAB_release	v4.2.1
+Assembly	GRCh38
+Target_contig	chr20
+Truth_variants	82818
+High_confidence_intervals	13529
+High_confidence_bases	56000154
+High_confidence_megabases	56.00
+Truth_VCF	data/truth_set/HG001_GRCh38_chr20_v4.2.1_benchmark.vcf.gz
+Truth_BED	data/truth_set/HG001_GRCh38_chr20_v4.2.1_benchmark.bed
+Reference_compatibility	PASS

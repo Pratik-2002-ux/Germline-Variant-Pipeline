@@ -48,3 +48,7 @@ logs/*
 .DS_Store
 *.tmp
 *.temp
+
+# Genomic interval files
+*.bed
+*.bed.gz

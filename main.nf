@@ -22,7 +22,9 @@ include { FILTER_SNPS }                 from './modules/local/filter_snps'
 include { FILTER_INDELS }               from './modules/local/filter_indels'
 include { MERGE_FILTERED_VARIANTS }     from './modules/local/merge_filtered_variants'
 include { EXTRACT_PASS_VARIANTS }       from './modules/local/extract_pass_variants'
-include { SNPEFF_ANNOTATE } from './modules/local/snpeff_annotate'
+include { SNPEFF_ANNOTATE }       from './modules/local/snpeff_annotate'
+include { CLINVAR_ANNOTATE }      from './modules/local/clinvar_annotate'
+include { VARIANT_PRIORITIZATION } from './modules/local/variant_prioritization'
 include { BCFTOOLS_STATS }              from './modules/local/bcftools_stats'
 include { GATK_VARIANT_EVAL }           from './modules/local/gatk_variant_eval'
 include { VARIANT_SUMMARY }             from './modules/local/variant_summary'
@@ -32,6 +34,21 @@ workflow {
     def run_variant_filtering = params.run_variant_filtering.toString().toBoolean()
     def run_variant_stats = params.run_variant_stats.toString().toBoolean()
     def run_annotation = params.run_annotation.toString().toBoolean()
+
+    /*
+     * v0.5 clinical annotation resources
+     */
+    clinvar_vcf_ch = Channel.value(
+        file(params.clinvar_vcf, checkIfExists: true)
+    )
+
+    clinvar_index_ch = Channel.value(
+        file(params.clinvar_index, checkIfExists: true)
+    )
+
+    prioritization_script_ch = Channel.value(
+        file(params.prioritization_script, checkIfExists: true)
+    )
 
     /*
      * Reference FASTA channel for GATK/Picard processes
@@ -207,7 +224,20 @@ workflow {
             EXTRACT_PASS_VARIANTS(MERGE_FILTERED_VARIANTS.out.vcf)
 
             if (run_annotation) {
-                SNPEFF_ANNOTATE(EXTRACT_PASS_VARIANTS.out.vcf)
+                SNPEFF_ANNOTATE(
+                    EXTRACT_PASS_VARIANTS.out.vcf
+                )
+
+                CLINVAR_ANNOTATE(
+                    SNPEFF_ANNOTATE.out.annotated_vcf,
+                    clinvar_vcf_ch,
+                    clinvar_index_ch
+                )
+
+                VARIANT_PRIORITIZATION(
+                    CLINVAR_ANNOTATE.out.vcf,
+                    prioritization_script_ch
+                )
             }
 
             if (run_variant_stats) {

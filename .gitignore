@@ -54,3 +54,6 @@ __pycache__/
 # Genomic interval files
 *.bed
 *.bed.gz
+
+# Local backup files
+*.backup

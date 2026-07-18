@@ -1,0 +1,12 @@
+Tool	Version	Executable
+FastQC	FastQC v0.12.1	/opt/homebrew/bin/fastqc
+fastp	fastp 1.0.1	/opt/homebrew/bin/fastp
+MultiQC	multiqc, version 1.33	/Users/pratikramchandrachaudhari/.local/bin/multiqc
+BWA	Version: 0.7.19-r1273	/opt/homebrew/bin/bwa
+SAMtools	samtools 1.23.1	/opt/homebrew/bin/samtools
+BCFtools	bcftools 1.23.1	/opt/homebrew/bin/bcftools
+GATK	The Genome Analysis Toolkit (GATK) v4.6.2.0	/Library/anaconda3/bin/gatk
+Nextflow	      version 26.04.4 build 0	/opt/homebrew/bin/nextflow
+BEDTools	bedtools v2.31.1	/opt/homebrew/bin/bedtools
+mosdepth	mosdepth 0.3.14	/opt/homebrew/bin/mosdepth
+tabix	tabix (htslib) 1.24	/opt/homebrew/bin/tabix

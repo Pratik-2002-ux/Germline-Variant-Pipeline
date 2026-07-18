@@ -1,0 +1,50 @@
+# Nextflow
+work/
+.nextflow/
+.nextflow.log*
+.nextflow-history
+
+# Sequencing and alignment files
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.sam
+*.bam
+*.bai
+*.cram
+*.crai
+
+# Variant files and indexes
+*.vcf
+*.vcf.gz
+*.bcf
+*.tbi
+*.csi
+
+# Reference files and indexes
+*.fa
+*.fasta
+*.fna
+*.fai
+*.dict
+*.amb
+*.ann
+*.bwt
+*.pac
+*.sa
+
+# Generated outputs
+results/*
+logs/*
+
+# Preserve directory placeholders
+!results/.gitkeep
+!logs/.gitkeep
+!data/raw/.gitkeep
+!data/truth_set/.gitkeep
+
+# macOS and temporary files
+.DS_Store
+*.tmp
+*.temp

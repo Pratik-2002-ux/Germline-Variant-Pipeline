@@ -57,3 +57,6 @@ __pycache__/
 
 # Local backup files
 *.backup
+
+# Nextflow-generated reports
+*_dag.html

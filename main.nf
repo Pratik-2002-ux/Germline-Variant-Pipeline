@@ -26,6 +26,7 @@ include { SNPEFF_ANNOTATE }       from './modules/local/snpeff_annotate'
 include { CLINVAR_ANNOTATE }      from './modules/local/clinvar_annotate'
 include { VARIANT_PRIORITIZATION } from './modules/local/variant_prioritization'
 include { ACMG_EVIDENCE } from './modules/local/acmg_evidence'
+include { CLINICAL_REPORT } from './modules/local/clinical_report'
 include { BCFTOOLS_STATS }              from './modules/local/bcftools_stats'
 include { GATK_VARIANT_EVAL }           from './modules/local/gatk_variant_eval'
 include { VARIANT_SUMMARY }             from './modules/local/variant_summary'
@@ -243,6 +244,11 @@ workflow {
                 ACMG_EVIDENCE(
                     VARIANT_PRIORITIZATION.out.prioritized_variants
                 )
+
+                acmg_report_input_ch = ACMG_EVIDENCE.out.evidence_tsv
+                    .join(ACMG_EVIDENCE.out.evidence_summary)
+
+                CLINICAL_REPORT(acmg_report_input_ch)
             }
 
             if (run_variant_stats) {

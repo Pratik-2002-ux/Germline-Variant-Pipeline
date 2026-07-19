@@ -25,6 +25,7 @@ include { EXTRACT_PASS_VARIANTS }       from './modules/local/extract_pass_varia
 include { SNPEFF_ANNOTATE }       from './modules/local/snpeff_annotate'
 include { CLINVAR_ANNOTATE }      from './modules/local/clinvar_annotate'
 include { VARIANT_PRIORITIZATION } from './modules/local/variant_prioritization'
+include { ACMG_EVIDENCE } from './modules/local/acmg_evidence'
 include { BCFTOOLS_STATS }              from './modules/local/bcftools_stats'
 include { GATK_VARIANT_EVAL }           from './modules/local/gatk_variant_eval'
 include { VARIANT_SUMMARY }             from './modules/local/variant_summary'
@@ -237,6 +238,10 @@ workflow {
                 VARIANT_PRIORITIZATION(
                     CLINVAR_ANNOTATE.out.vcf,
                     prioritization_script_ch
+                )
+
+                ACMG_EVIDENCE(
+                    VARIANT_PRIORITIZATION.out.prioritized_variants
                 )
             }
 

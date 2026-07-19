@@ -678,6 +678,9 @@ def build_gene_summary(
                 "moderate_priority_count": priority_counts[
                     "MODERATE_REVIEW_PRIORITY"
                 ],
+                "technical_review_count": priority_counts[
+                    "TECHNICAL_REVIEW_REQUIRED"
+                ],
                 "low_priority_count": priority_counts[
                     "LOW_REVIEW_PRIORITY"
                 ],
@@ -694,6 +697,8 @@ def build_gene_summary(
         key=lambda row: (
             -row["high_priority_count"],
             -row["moderate_priority_count"],
+            -row["technical_review_count"],
+            -row["low_priority_count"],
             -row["top_priority_score"],
             row["gene"],
         ),
@@ -792,6 +797,7 @@ def main() -> None:
         "variant_count",
         "high_priority_count",
         "moderate_priority_count",
+        "technical_review_count",
         "low_priority_count",
         "background_count",
         "top_priority_score",

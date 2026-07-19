@@ -30,6 +30,7 @@ process EVIDENCE_PRIORITIZATION {
 
     script:
     """
+    # schema-v0.8.1-technical-review-count
     python ${params.evidence_prioritization_script} \
       --sample-id '${meta.id}' \
       --evidence-tsv '${evidence_tsv}' \

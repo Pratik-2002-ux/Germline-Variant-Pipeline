@@ -60,3 +60,5 @@ __pycache__/
 
 # Nextflow-generated reports
 *_dag.html
+README.pre_final_report.backup.md
+data/annotation/

@@ -1,0 +1,62 @@
+name: Germline Pipeline CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate repository and Nextflow configuration
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Nextflow
+        run: |
+          curl -s https://get.nextflow.io | bash
+          sudo mv nextflow /usr/local/bin/nextflow
+          nextflow -version
+
+      - name: Validate required files
+        run: |
+          required_files=(
+            "README.md"
+            "LICENSE"
+            "CITATION.cff"
+            "main.nf"
+            "nextflow.config"
+          )
+
+          for file in "${required_files[@]}"; do
+            if [[ ! -f "$file" ]]; then
+              echo "Missing required file: $file"
+              exit 1
+            fi
+          done
+
+          echo "All required repository files are present."
+
+      - name: Validate Nextflow configuration
+        run: |
+          nextflow config -flat > /tmp/nextflow-config.txt
+          test -s /tmp/nextflow-config.txt
+
+      - name: Display pipeline help
+        run: |
+          nextflow run main.nf --help -ansi-log false || true

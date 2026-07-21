@@ -46,7 +46,7 @@ The pipeline was developed as a research and portfolio project to demonstrate pr
 - Automated quality control and reporting
 - Read trimming and preprocessing
 - Sequence alignment using BWA-MEM
-- Germline variant calling using GATK HaplotypeCaller, GenotypeGVCFs, and VariantFiltrationq
+- Germline variant calling using GATK HaplotypeCaller, GenotypeGVCFs, and VariantFiltration
 - Variant normalization and functional consequence annotation
 - Coverage analysis using mosdepth
 - Benchmarking against the GIAB truth set using hap.py
@@ -199,7 +199,6 @@ Variants are identified using a single-sample GATK germline variant-calling work
 
 - Raw GVCF
 - Raw VCF
-- Filtered PASS VCF
 - PASS-filtered VCF
 
 ---
@@ -475,7 +474,7 @@ The pipeline requires a Unix-like command-line environment with Java and Nextflo
 
 | Requirement | Purpose |
 |-------------|---------|
-| OpenJDK 25 | Version used for development and testing|
+| OpenJDK 17.0.18 LTS | Version used for development and testing|
 | Nextflow 26.04.4 | Workflow orchestration |
 | Conda or Mamba | Bioinformatics software environment management |
 | Git 2.50.1 | Repository cloning and version control |
@@ -513,7 +512,7 @@ cd Germline-Variant-Pipeline
 java -version
 ```
 
-The pipeline was developed and tested using OpenJDK 25.
+The pipeline was developed and tested using OpenJDK 17.0.18 LTS.
 
 ## Verify Nextflow
 
@@ -792,7 +791,7 @@ java -version
 Example
 
 ```text
-openjdk 25
+openjdk 17
 ```
 
 Verify Nextflow.

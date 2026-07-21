@@ -478,7 +478,7 @@ The pipeline requires a Unix-like command-line environment with Java and Nextflo
 | OpenJDK 25 | Version used for development and testing|
 | Nextflow 26.04.4 | Workflow orchestration |
 | Conda or Mamba | Bioinformatics software environment management |
-| Git | Repository cloning and version control |
+| Git 2.50.1 | Repository cloning and version control |
 | Bash | Command-line execution and helper scripts |
 
 ## Bioinformatics Dependencies
@@ -748,7 +748,7 @@ Ensure that the following software is installed before running the pipeline.
 
 | Software | Tested Version |
 |-----------|---------------:|
-| Java | 25 |
+| Openjdk | 17.0.18 LTS |
 | Nextflow | 26.04.4 |
 | Git | Latest |
 | Conda / Mamba | Recommended |

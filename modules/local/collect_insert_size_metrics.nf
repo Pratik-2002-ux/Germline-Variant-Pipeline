@@ -1,5 +1,7 @@
 process COLLECT_INSERT_SIZE_METRICS {
 
+
+    conda "${projectDir}/envs/gatk.yml"
     tag "${meta.id}"
     label 'process_low'
 

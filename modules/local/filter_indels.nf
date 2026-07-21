@@ -1,4 +1,6 @@
 process FILTER_INDELS {
+
+    conda "${projectDir}/envs/gatk.yml"
     tag "${meta.id}"
     label 'process_low'
 

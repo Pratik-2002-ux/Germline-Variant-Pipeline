@@ -1,4 +1,6 @@
 process HAPLOTYPECALLER {
+
+    conda "${projectDir}/envs/gatk.yml"
     tag "${meta.id}"
     label 'process_high_memory'
 

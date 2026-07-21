@@ -1,4 +1,6 @@
 process GATK_VARIANT_EVAL {
+
+    conda "${projectDir}/envs/gatk.yml"
     tag "${meta.id}"
     label 'process_low'
     publishDir "${params.outdir}/variants/stats", mode: 'copy', overwrite: true

@@ -45,7 +45,7 @@ The pipeline was developed as a research and portfolio project to demonstrate pr
 - Modular pipeline architecture
 - Automated quality control and reporting
 - Read trimming and preprocessing
-- Sequence alignment using BWA-MEM 
+- Sequence alignment using BWA-MEM
 - Germline variant calling using GATK HaplotypeCaller, GenotypeGVCFs, and VariantFiltrationq
 - Variant normalization and functional consequence annotation
 - Coverage analysis using mosdepth

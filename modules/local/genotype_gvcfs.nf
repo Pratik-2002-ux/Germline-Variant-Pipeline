@@ -1,4 +1,6 @@
 process GENOTYPE_GVCFS {
+
+    conda "${projectDir}/envs/gatk.yml"
     tag "${meta.id}"
     label 'process_high'
     publishDir "${params.outdir}/variants/raw", mode: 'copy', overwrite: true

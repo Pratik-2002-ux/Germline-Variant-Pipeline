@@ -1,3 +1,11 @@
+![CI](https://github.com/Pratik-2002-ux/Germline-Variant-Pipeline/actions/workflows/ci.yml/badge.svg)
+![License](https://img.shields.io/badge/License-MIT-green.svg)
+![Nextflow](https://img.shields.io/badge/Nextflow-DSL2-brightgreen)
+![Python](https://img.shields.io/badge/Python-3.12-blue)
+![Platform](https://img.shields.io/badge/macOS-ARM64-lightgrey)
+
+
+
 # Germline Variant Pipeline
 
 A modular Nextflow DSL2 workflow for research-grade germline SNP and small-indel

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this workflow, please cite this repository."
+title: "Germline Variant Calling Pipeline"
+type: software
+
+authors:
+  - family-names: "Chaudhari"
+    given-names: "Pratik Ramchandra"
+
+repository-code: "https://github.com/Pratik-2002-ux/Germline-Variant-Pipeline"
+license: MIT
+version: "1.0.0"
+date-released: "2026-07-21"
+
+abstract: >
+  A reproducible Nextflow DSL2 workflow for germline variant discovery,
+  filtering, annotation, coverage assessment, benchmarking, and visualization
+  using the Genome in a Bottle HG001 (NA12878) reference sample on GRCh38.
